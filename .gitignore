@@ -1,0 +1,12 @@
+node_modules
+dist
+
+# Customer names and addresses: never upload
+orders
+
+# Passwords and keys
+.env
+.env.*
+
+# Full-size originals and old code backups, kept on this computer only
+unused-assets
