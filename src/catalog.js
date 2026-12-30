@@ -20,7 +20,10 @@ export const hasContact = Boolean(store.address || store.whatsapp || store.email
 //           oldPrice: "₹2,499"   puts the product in the Sale and crosses this out
 //           isNew: true          shows the NEW badge
 // ---------------------------------------------------------------------------
-const PHOTOS = "/ecommerce-assets/products/web";
+
+// The folder the site lives in: "" on its own address, "/e-commerce" on GitHub Pages
+export const BASE = (import.meta.env?.BASE_URL || "/").replace(/\/$/, "");
+const PHOTOS = `${BASE}/ecommerce-assets/products/web`;
 
 export const products = [
   { id: "2", name: "Oxford cotton shirt", brand: "U.S. Polo Assn.", type: "Shirts", price: "₹1,499", color: "Sky blue", galleryViews: ["Front", "Back"] },

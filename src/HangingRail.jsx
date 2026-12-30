@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { BASE } from "./catalog.js";
 import { flyToBag } from "./flyToBag.js";
 
 // ---------------------------------------------------------------------------
@@ -8,7 +9,7 @@ import { flyToBag } from "./flyToBag.js";
 // public/ecommerce-assets/rail/ and list it here. `views` limits the close-up
 // tabs to the photos that are large enough to show; leave it out to show all.
 // ---------------------------------------------------------------------------
-const cutout = (id) => `/ecommerce-assets/rail/shirt-${id}.webp`;
+const cutout = (id) => `${BASE}/ecommerce-assets/rail/shirt-${id}.webp`;
 const GARMENTS = {
   2: { image: cutout(2), color: "Sky blue" },
   40: { image: cutout(40), color: "Green plaid" },

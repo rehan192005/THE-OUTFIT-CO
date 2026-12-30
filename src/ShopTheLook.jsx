@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
+import { BASE } from "./catalog.js";
 import { flyToBag } from "./flyToBag.js";
 
 gsap.registerPlugin(CustomEase);
@@ -18,12 +19,12 @@ export const SHOP_THE_LOOKS = [
     word: "denim",
     label: "City essentials",
     line: "Oxford blue and charcoal, straight from the workweek into the weekend.",
-    image: "/ecommerce-assets/hero/web/model-01-cutout.webp",
+    image: `${BASE}/ecommerce-assets/hero/web/model-01-cutout.webp`,
     alt: "Full-body model wearing a sky-blue Oxford cotton shirt, charcoal slim-fit jeans and black derby shoes",
     items: [
-      { productId: "2", category: "Shirt", color: "Sky blue", hotspot: { x: 50, y: 26 }, name: "Oxford cotton shirt", price: 1499, thumb: "/ecommerce-assets/products/web/2-small.webp" },
-      { productId: "4", category: "Jeans", color: "Charcoal", hotspot: { x: 50, y: 56 }, name: "Slim fit jeans", price: 2599, thumb: "/ecommerce-assets/products/web/4-small.webp" },
-      { productId: "5", category: "Shoes", color: "Triple black", hotspot: { x: 53, y: 90 }, name: "Running sneakers", price: 2999, thumb: "/ecommerce-assets/products/web/5-small.webp" },
+      { productId: "2", category: "Shirt", color: "Sky blue", hotspot: { x: 50, y: 26 }, name: "Oxford cotton shirt", price: 1499, thumb: `${BASE}/ecommerce-assets/products/web/2-small.webp` },
+      { productId: "4", category: "Jeans", color: "Charcoal", hotspot: { x: 50, y: 56 }, name: "Slim fit jeans", price: 2599, thumb: `${BASE}/ecommerce-assets/products/web/4-small.webp` },
+      { productId: "5", category: "Shoes", color: "Triple black", hotspot: { x: 53, y: 90 }, name: "Running sneakers", price: 2999, thumb: `${BASE}/ecommerce-assets/products/web/5-small.webp` },
     ],
   },
   {
@@ -31,12 +32,12 @@ export const SHOP_THE_LOOKS = [
     word: "tailored",
     label: "Modern formal",
     line: "Crisp white shirting with charcoal tailoring — boardroom ready.",
-    image: "/ecommerce-assets/hero/web/model-02-formal-cutout.webp",
+    image: `${BASE}/ecommerce-assets/hero/web/model-02-formal-cutout.webp`,
     alt: "Full-body model wearing a crisp white formal shirt, charcoal tailored trousers and black derby shoes",
     items: [
-      { productId: "14", category: "Shirt", color: "White", hotspot: { x: 50, y: 26 }, name: "Crisp white formal shirt", price: 1999, thumb: "/ecommerce-assets/products/web/14-small.webp" },
-      { productId: "10", category: "Trousers", color: "Charcoal", hotspot: { x: 50, y: 57 }, name: "Slim fit formal trousers", price: 1899, thumb: "/ecommerce-assets/products/web/10-small.webp" },
-      { productId: "37", category: "Shoes", color: "Black", hotspot: { x: 53, y: 90 }, name: "Raven black derby shoes", price: 4499, thumb: "/ecommerce-assets/products/web/37-small.webp" },
+      { productId: "14", category: "Shirt", color: "White", hotspot: { x: 50, y: 26 }, name: "Crisp white formal shirt", price: 1999, thumb: `${BASE}/ecommerce-assets/products/web/14-small.webp` },
+      { productId: "10", category: "Trousers", color: "Charcoal", hotspot: { x: 50, y: 57 }, name: "Slim fit formal trousers", price: 1899, thumb: `${BASE}/ecommerce-assets/products/web/10-small.webp` },
+      { productId: "37", category: "Shoes", color: "Black", hotspot: { x: 53, y: 90 }, name: "Raven black derby shoes", price: 4499, thumb: `${BASE}/ecommerce-assets/products/web/37-small.webp` },
     ],
   },
   {
@@ -44,12 +45,12 @@ export const SHOP_THE_LOOKS = [
     word: "street",
     label: "Street ready",
     line: "Black tee, light denim and boots built for after dark.",
-    image: "/ecommerce-assets/hero/web/model-03-cutout.webp",
+    image: `${BASE}/ecommerce-assets/hero/web/model-03-cutout.webp`,
     alt: "Full-body model wearing a black crew-neck T-shirt, light blue jeans and black ankle boots",
     items: [
-      { productId: "31", category: "T-shirt", color: "Black", hotspot: { x: 50, y: 27 }, name: "Essential black crew-neck T-shirt", price: 1299, thumb: "/ecommerce-assets/products/web/31-small.webp" },
-      { productId: "32", category: "Jeans", color: "Light blue", hotspot: { x: 50, y: 58 }, name: "Relaxed straight-fit jeans", price: 2499, thumb: "/ecommerce-assets/products/web/32-small.webp" },
-      { productId: "33", category: "Boots", color: "Black", hotspot: { x: 53, y: 90 }, name: "Studded leather ankle boots", price: 3999, thumb: "/ecommerce-assets/products/web/33-small.webp" },
+      { productId: "31", category: "T-shirt", color: "Black", hotspot: { x: 50, y: 27 }, name: "Essential black crew-neck T-shirt", price: 1299, thumb: `${BASE}/ecommerce-assets/products/web/31-small.webp` },
+      { productId: "32", category: "Jeans", color: "Light blue", hotspot: { x: 50, y: 58 }, name: "Relaxed straight-fit jeans", price: 2499, thumb: `${BASE}/ecommerce-assets/products/web/32-small.webp` },
+      { productId: "33", category: "Boots", color: "Black", hotspot: { x: 53, y: 90 }, name: "Studded leather ankle boots", price: 3999, thumb: `${BASE}/ecommerce-assets/products/web/33-small.webp` },
     ],
   },
   {
@@ -57,12 +58,12 @@ export const SHOP_THE_LOOKS = [
     word: "noir",
     label: "After hours",
     line: "Clean white layers over dark denim for the late shift.",
-    image: "/ecommerce-assets/hero/web/model-04-sneakers-cutout.webp",
+    image: `${BASE}/ecommerce-assets/hero/web/model-04-sneakers-cutout.webp`,
     alt: "Full-body model wearing a white long-sleeve T-shirt, dark jeans and white US Polo shoes",
     items: [
-      { productId: "35", category: "T-shirt", color: "White", hotspot: { x: 50, y: 27 }, name: "Essential white crew-neck T-shirt", price: 1299, thumb: "/ecommerce-assets/products/web/35-small.webp" },
-      { productId: "39", category: "Jeans", color: "Dark denim", hotspot: { x: 50, y: 58 }, name: "Straight-fit pant", price: 2499, thumb: "/ecommerce-assets/products/web/39-small.webp" },
-      { productId: "38", category: "Shoes", color: "White", hotspot: { x: 69, y: 96 }, name: "US Polo shoes", price: 4499, thumb: "/ecommerce-assets/products/web/38-small.webp" },
+      { productId: "35", category: "T-shirt", color: "White", hotspot: { x: 50, y: 27 }, name: "Essential white crew-neck T-shirt", price: 1299, thumb: `${BASE}/ecommerce-assets/products/web/35-small.webp` },
+      { productId: "39", category: "Jeans", color: "Dark denim", hotspot: { x: 50, y: 58 }, name: "Straight-fit pant", price: 2499, thumb: `${BASE}/ecommerce-assets/products/web/39-small.webp` },
+      { productId: "38", category: "Shoes", color: "White", hotspot: { x: 69, y: 96 }, name: "US Polo shoes", price: 4499, thumb: `${BASE}/ecommerce-assets/products/web/38-small.webp` },
     ],
   },
   {
@@ -70,12 +71,12 @@ export const SHOP_THE_LOOKS = [
     word: "plaid",
     label: "Weekend plaid",
     line: "Green plaid flannel over brown corduroy — relaxed, textured, everyday.",
-    image: "/ecommerce-assets/hero/web/model-05-plaid-cutout.webp",
+    image: `${BASE}/ecommerce-assets/hero/web/model-05-plaid-cutout.webp`,
     alt: "Full-body model wearing a green and cream plaid flannel shirt, brown corduroy trousers and white sneakers",
     items: [
-      { productId: "40", category: "Shirt", color: "Green plaid", hotspot: { x: 50, y: 27 }, name: "Green plaid long-sleeve shirt", price: 1899, thumb: "/ecommerce-assets/products/web/40-small.webp" },
-      { productId: "42", category: "Pants", color: "Brown", hotspot: { x: 50, y: 58 }, name: "Brown corduroy pants", price: 2499, thumb: "/ecommerce-assets/products/web/42-small.webp" },
-      { productId: "43", category: "Shoes", color: "Beige & white", hotspot: { x: 83, y: 95 }, name: "Cantabil beige colourblock casual sneakers", price: 2499, thumb: "/ecommerce-assets/products/web/43-small.webp" },
+      { productId: "40", category: "Shirt", color: "Green plaid", hotspot: { x: 50, y: 27 }, name: "Green plaid long-sleeve shirt", price: 1899, thumb: `${BASE}/ecommerce-assets/products/web/40-small.webp` },
+      { productId: "42", category: "Pants", color: "Brown", hotspot: { x: 50, y: 58 }, name: "Brown corduroy pants", price: 2499, thumb: `${BASE}/ecommerce-assets/products/web/42-small.webp` },
+      { productId: "43", category: "Shoes", color: "Beige & white", hotspot: { x: 83, y: 95 }, name: "Cantabil beige colourblock casual sneakers", price: 2499, thumb: `${BASE}/ecommerce-assets/products/web/43-small.webp` },
     ],
   },
 ];

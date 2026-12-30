@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { categories, saleIsOn } from "./catalog.js";
+import { BASE, categories, saleIsOn } from "./catalog.js";
 import { HELP_PAGES, shopUrl } from "./pages.js";
 import { Link, navigate } from "./router.jsx";
 
@@ -22,7 +22,7 @@ const items = (count) => `${count} ${count === 1 ? "item" : "items"}`;
 
 export const Logo = () => (
   <Link className="logo" to="/" aria-label="The Outfit Co, home">
-    <img src="/ecommerce-assets/logo-icon.svg" alt="" width="36" height="36" /><span>The Outfit Co</span>
+    <img src={`${BASE}/ecommerce-assets/logo-icon.svg`} alt="" width="36" height="36" /><span>The Outfit Co</span>
   </Link>
 );
 

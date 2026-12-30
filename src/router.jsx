@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useState } from "react";
+import { BASE } from "./catalog.js";
 
 // A small router: the address bar decides the page, Back and Forward return to
 // the same place on the page, and links still open in a new tab when asked.
@@ -6,13 +7,18 @@ const POSITIONS = "outfit-scroll";
 let positions = {};
 try { positions = JSON.parse(sessionStorage.getItem(POSITIONS)) || {}; } catch { /* start fresh */ }
 
-const readUrl = () => window.location.pathname + window.location.search + window.location.hash;
+// The rest of the site writes addresses from "/". Only this file knows about BASE.
+const readUrl = () => {
+  const { pathname, search, hash } = window.location;
+  const inside = pathname === BASE || pathname.startsWith(`${BASE}/`);
+  return ((inside ? pathname.slice(BASE.length) : pathname) || "/") + search + hash;
+};
 const makeKey = () => Math.random().toString(36).slice(2, 10);
 
 // Old links looked like /#product/3
 const fixOldLink = () => {
   const old = window.location.hash.match(/^#product\/([^/?#]+)/);
-  if (old) window.history.replaceState(window.history.state, "", `/product/${old[1]}`);
+  if (old) window.history.replaceState(window.history.state, "", `${BASE}/product/${old[1]}`);
 };
 fixOldLink();
 
@@ -37,8 +43,8 @@ window.addEventListener("popstate", () => {
 // scroll: "top" (a new page) or "keep" (the same page with another filter)
 export function navigate(url, { replace = false, scroll = "top" } = {}) {
   const from = replace ? window.history.state?.from : readUrl();
-  if (replace || url === readUrl()) window.history.replaceState({ key: window.history.state?.key || makeKey(), from }, "", url);
-  else window.history.pushState({ key: makeKey(), from }, "", url);
+  if (replace || url === readUrl()) window.history.replaceState({ key: window.history.state?.key || makeKey(), from }, "", BASE + url);
+  else window.history.pushState({ key: makeKey(), from }, "", BASE + url);
   show({ url: readUrl(), scroll: window.location.hash ? "hash" : scroll === "keep" ? null : 0 });
 }
 
@@ -68,7 +74,7 @@ export function restoreScroll({ scroll, url }) {
 export function Link({ to, onClick, replace, scroll, children, ...props }) {
   return (
     <a
-      href={to}
+      href={BASE + to}
       {...props}
       onClick={(event) => {
         onClick?.(event);

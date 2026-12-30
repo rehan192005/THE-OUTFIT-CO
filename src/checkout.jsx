@@ -1,10 +1,48 @@
 import { useState } from "react";
 import { SizeSelect, Totals } from "./bag.jsx";
-import { DELIVERY_FEE, findProduct, FREE_DELIVERY_FROM, hasContact, inr, priceOf, products, sizeOptions, store, typeLabel } from "./catalog.js";
+import { DELIVERY_FEE, findProduct, FREE_DELIVERY_FROM, hasContact, inr, priceOf, products, sizeOptions, store, totalsFor, typeLabel } from "./catalog.js";
 import { validateCheckout, validateCheckoutField } from "./checkoutValidation.js";
 import { Logo, ThemeToggle } from "./layout.jsx";
 import { HELP_PAGES, shopUrl } from "./pages.js";
 import { Link, navigate } from "./router.jsx";
+
+// GitHub Pages can't run a server, so that copy of the site (npm run build:pages)
+// keeps orders in the visitor's own browser. Everywhere else they go to server/orders.js.
+const IN_BROWSER = import.meta.env.MODE === "pages";
+const ORDERS = "outfit-orders";
+const browserOrders = () => {
+  try { const saved = JSON.parse(localStorage.getItem(ORDERS)); return Array.isArray(saved) ? saved : []; } catch { return []; }
+};
+
+async function send(path, payload) {
+  const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  return { ok: response.ok, ...(await response.json()) };
+}
+
+async function placeOrder(payload) {
+  if (!IN_BROWSER) return send("/api/orders", payload);
+  const lines = payload.items.map((item) => ({ ...findProduct(item.id), ...item }));
+  const now = new Date();
+  const letters = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+  const code = Array.from(crypto.getRandomValues(new Uint8Array(6)), (number) => letters[number % letters.length]).join("");
+  const order = {
+    number: `OC-${now.toISOString().slice(2, 10).replaceAll("-", "")}-${code}`,
+    placedAt: now.toISOString(),
+    payment: "cod",
+    items: lines.map((line) => ({ id: line.id, name: line.name, size: line.size, quantity: line.quantity, price: line.price, lineTotal: priceOf(line) * line.quantity })),
+    ...totalsFor(lines),
+    customer: payload.customer,
+  };
+  localStorage.setItem(ORDERS, JSON.stringify([...browserOrders(), order].slice(-20)));
+  return { ok: true, order };
+}
+
+async function findOrder({ number, email }) {
+  if (!IN_BROWSER) return send("/api/orders/track", { number, email });
+  const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const order = browserOrders().find((saved) => same(saved.number, number) && same(saved.customer.email, email));
+  return order ? { ok: true, order } : { ok: false, message: "We can't find that order. This demo only knows orders placed in this same browser." };
+}
 
 // Remembers the order just placed, so its page survives a refresh in this tab.
 const KEY = "outfit-last-order";
@@ -60,13 +98,8 @@ export function TrackOrder({ number = "" }) {
     setMessage("");
     setOrder(null);
     try {
-      const response = await fetch("/api/orders/track", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))),
-      });
-      const result = await response.json();
-      if (response.ok) setOrder(result.order);
+      const result = await findOrder(Object.fromEntries(new FormData(event.currentTarget)));
+      if (result.ok) setOrder(result.order);
       else setMessage(result.message);
     } catch {
       setMessage("We can't look up orders right now. Please try again in a moment.");
@@ -128,13 +161,8 @@ export function Checkout({ bag, theme, onToggleTheme }) {
     }
     setSending(true);
     try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customer, payment: "cod", items: bag.lines.map(({ id, size, quantity }) => ({ id, size, quantity })) }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
+      const result = await placeOrder({ customer, payment: "cod", items: bag.lines.map(({ id, size, quantity }) => ({ id, size, quantity })) });
+      if (!result.ok) {
         if (result.errors) showErrors(result.errors);
         else setMessage(result.message);
         return;
@@ -223,7 +251,7 @@ export function Order({ number }) {
       <p className="shop-kicker">Order confirmed (demo)</p>
       <h1>Thank you, {order.customer.name}</h1>
       <p className="order-number">Your order number is <strong>{order.number}</strong></p>
-      <p>Your order is saved. This is a demo store: nothing will be charged or delivered, and no email is sent, so note the number down if you want to look the order up later.</p>
+      <p>Your order is saved{IN_BROWSER ? " in this browser" : ""}. This is a demo store: nothing will be charged or delivered, and no email is sent, so note the number down if you want to look the order up later.</p>
       <OrderDetails order={order} />
       <div className="order-actions"><Link className="button button-primary" to={shopUrl()}>Keep shopping</Link><Link to="/help/track-order">Track an order</Link></div>
     </main>
@@ -279,7 +307,9 @@ const TOPICS = {
       <h2>In your browser</h2>
       <p>Your bag, your wishlist and your light or dark setting are saved on your own device so they are there when you come back. Clearing this site's data in your browser removes them.</p>
       <h2>When you order</h2>
-      <p>We save what you type at checkout (name, email, phone and address) together with the items you ordered. It is used to show you the order when you look it up. We don't ask for card details.</p>
+      {IN_BROWSER
+        ? <p>What you type at checkout (name, email, phone and address) is saved only in this browser, so you can look the order up again here. It is not sent to us. We don't ask for card details.</p>
+        : <p>We save what you type at checkout (name, email, phone and address) together with the items you ordered. It is used to show you the order when you look it up. We don't ask for card details.</p>}
       <h2>What we don't do</h2>
       <p>This site has no advertising or visitor tracking, and it does not pass your details to other companies.</p>
     </>
