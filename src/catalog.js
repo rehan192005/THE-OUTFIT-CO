@@ -21,7 +21,7 @@ export const hasContact = Boolean(store.address || store.whatsapp || store.email
 //           isNew: true          shows the NEW badge
 // ---------------------------------------------------------------------------
 
-// The folder the site lives in: "" on its own address, "/e-commerce" on GitHub Pages
+// The folder the site lives in: "" on its own address, "/<repo name>" on GitHub Pages
 export const BASE = (import.meta.env?.BASE_URL || "/").replace(/\/$/, "");
 const PHOTOS = `${BASE}/ecommerce-assets/products/web`;
 

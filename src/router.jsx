@@ -22,6 +22,9 @@ const fixOldLink = () => {
 };
 fixOldLink();
 
+// VS Code's Go Live button can open the home page as /index.html
+if (window.location.pathname === `${BASE}/index.html`) window.history.replaceState(window.history.state, "", `${BASE}/${window.location.search}${window.location.hash}`);
+
 if (!window.history.state?.key) window.history.replaceState({ key: makeKey() }, "");
 window.history.scrollRestoration = "manual";
 

@@ -28,16 +28,21 @@ const pagesForGitHub = (siteUrl) => ({
   },
 });
 
+// GitHub Pages puts the site at <owner>.github.io/<repo name>. GitHub fills in the
+// repo while it builds, so the site still works if the repo is renamed.
+const [owner, repo] = (process.env.GITHUB_REPOSITORY || "rehan192005/THE-OUTFIT-CO").split("/");
+
 export default defineConfig(({ mode }) => ({
+  ...(mode === "pages" ? { base: `/${repo}/` } : {}),
   plugins: [
     tailwindcss(),
     ordersInPreview(),
-    ...(mode === "pages" ? [pagesForGitHub(process.env.SITE_URL || "https://rehan192005.github.io/e-commerce")] : []),
+    ...(mode === "pages" ? [pagesForGitHub(process.env.SITE_URL || `https://${owner}.github.io/${repo}`)] : []),
   ],
   server: {
     // Saved orders hold customers' addresses, so the preview must not serve them.
     // (The first four are Vite's own defaults.)
     fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/orders/**"] },
-    watch: { ignored: ["**/orders/**", "**/unused-assets/**"] },
+    watch: { ignored: ["**/orders/**", "**/unused-assets/**", "**/live/**"] },
   },
 }));

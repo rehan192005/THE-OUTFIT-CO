@@ -1,0 +1,7 @@
+{
+  // The Go Live button opens the built shop in the "live" folder.
+  // Refresh that folder after changing code: npm run build:live
+  "liveServer.settings.root": "/live",
+  // Every address (/shop, /product/3 ...) is drawn by the same page
+  "liveServer.settings.file": "index.html"
+}

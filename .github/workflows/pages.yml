@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   publish:
+    # Skipped until Pages is turned on (Settings > Pages > Source: GitHub Actions)
+    if: github.event.repository.has_pages
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -6,9 +6,9 @@ import { Logo, ThemeToggle } from "./layout.jsx";
 import { HELP_PAGES, shopUrl } from "./pages.js";
 import { Link, navigate } from "./router.jsx";
 
-// GitHub Pages can't run a server, so that copy of the site (npm run build:pages)
-// keeps orders in the visitor's own browser. Everywhere else they go to server/orders.js.
-const IN_BROWSER = import.meta.env.MODE === "pages";
+// GitHub Pages and VS Code's Go Live button can't save orders, so those copies of
+// the site keep them in the visitor's own browser. Everywhere else they go to server/orders.js.
+const IN_BROWSER = ["pages", "live"].includes(import.meta.env.MODE);
 const ORDERS = "outfit-orders";
 const browserOrders = () => {
   try { const saved = JSON.parse(localStorage.getItem(ORDERS)); return Array.isArray(saved) ? saved : []; } catch { return []; }
